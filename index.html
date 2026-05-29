@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>From the Cross to the Empty Tomb — Biblical Chronology</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0a0a0f;font-family:Georgia,'Times New Roman',serif;color:white}
+    button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState} = React;
+const days = [
+  {id:1,date:"Nisan 14",label:"Preparation Day",weekday:"Wednesday",type:"day",theme:"crimson",icon:"🐑",
+   context:"Nisan 14 was the day the Passover lamb was slaughtered — a solemn national ritual commanded since the Exodus. Jesus, the Lamb of God, fulfills this type precisely: betrayed at Passover, tried through the night, and crucified on the very day and hour the lambs were being killed at the Temple.",
+   events:[
+    {time:"Night — Gethsemane",desc:"Jesus prays in anguish in the Garden of Gethsemane, sweating drops of blood (hematidrosis). He is arrested by soldiers led by Judas Iscariot, who identifies him with a kiss. All his disciples flee. (Matthew 26:36–56, Luke 22:44)"},
+    {time:"Before Dawn — Annas",desc:"Jesus is brought to Annas, the former high priest and father-in-law of Caiaphas, who questions him. Jesus is struck by an officer for his answer. (John 18:12–24)"},
+    {time:"Before Dawn — Caiaphas",desc:"Jesus stands before Caiaphas and the Sanhedrin. False witnesses contradict each other. Jesus declares himself the Son of Man — the council charges him with blasphemy. Peter denies him three times in the courtyard below. (Matthew 26:57–75)"},
+    {time:"Early Morning — Pilate",desc:"The Sanhedrin delivers Jesus to Pilate, who finds no fault. He sends Jesus to Herod Antipas, who mocks him and returns him robed in white. Pilate offers Barabbas or Jesus — the crowd demands Barabbas. Pilate washes his hands and hands Jesus over to be crucified. (Luke 23:1–25, John 18:28–19:16)"},
+    {time:"9 AM — The Third Hour",desc:"Jesus is crucified at Golgotha, the Place of the Skull, between two criminals. The sign reads 'Jesus of Nazareth, King of the Jews' in Hebrew, Latin, and Greek. Soldiers cast lots for his garments, fulfilling Psalm 22:18. (Mark 15:25, John 19:17–24)"},
+    {time:"Noon–3 PM — Darkness",desc:"Unnatural darkness falls over the whole land for three hours. Passover falls on a full moon, making a solar eclipse impossible. The darkness recalls the plague of Egypt and signals divine judgment. (Matthew 27:45, Amos 8:9)"},
+    {time:"3 PM — The Ninth Hour",desc:"Jesus cries 'Eli, Eli, lema sabachthani' — quoting Psalm 22. He declares 'It is finished' (tetelestai — 'paid in full' in commerce), bows his head, and gives up his spirit. The Temple veil tears top to bottom. An earthquake splits rocks. (Matthew 27:50–53, John 19:30)"},
+    {time:"Mid-Afternoon",desc:"The Jewish leaders ask Pilate to break the legs of the crucified before the high Sabbath. The soldiers find Jesus already dead and pierce his side — blood and water flow out. No bone is broken, fulfilling Exodus 12:46 and Psalm 34:20. (John 19:31–37)"},
+    {time:"Before Sunset",desc:"Joseph of Arimathea boldly asks Pilate for the body. Nicodemus brings 75 lbs of myrrh and aloes. They wrap Jesus in linen with spices and lay him in a new rock-cut tomb in a nearby garden. A great stone is rolled across the entrance. (John 19:38–42, Matthew 27:57–61)"}
+   ],
+   verses:["Matthew 26–27","Mark 14–15","Luke 22–23","John 18–19"],
+   note:"This begins the fulfillment of the Sign of Jonah — three days and three nights in the heart of the earth (Matthew 12:40). The phrase three nights demands at least three actual periods of darkness, ruling out a Friday crucifixion entirely."
+  },
+  {id:2,date:"Night 1",label:"First Night",weekday:"Wed → Thu",type:"night",theme:"night",icon:"🌑",
+   nightDesc:"The body of Jesus lies in a sealed, silent tomb. The disciples are scattered — terrified, grieving, confused. Jerusalem is beginning its Passover Seder, commemorating deliverance from Egypt. While Israel celebrates the lamb's blood on the doorposts, the true Passover Lamb lies in the earth.",
+   verses:[],note:null},
+  {id:3,date:"Nisan 15",label:"High Day Sabbath",weekday:"Thursday",type:"day",theme:"gold",icon:"🌑",
+   context:"Nisan 15 was not the weekly Sabbath but a 'high day' — the first day of the Feast of Unleavened Bread, one of seven annual holy convocations in Leviticus 23. John 19:31 specifically calls it a high day. No servile work was permitted. The whole nation rested.",
+   events:[
+    {time:"The High Sabbath Begins",desc:"Israel observes the Feast of Unleavened Bread (Chag HaMatzot). All leaven removed; only unleavened bread for seven days, commemorating the haste of the Exodus. Jesus, the Bread of Life, now rests unleavened in the tomb. (Leviticus 23:6–8, Exodus 12:15–20)"},
+    {time:"Morning — Chief Priests Act",desc:"Despite the holy day, the chief priests and Pharisees go to Pilate with urgent concern. They remember Jesus said 'After three days I will rise again' and fear the disciples will steal the body. His enemies remember his three-day prediction more carefully than his own disciples did. (Matthew 27:62–66)"},
+    {time:"Pilate Grants the Guard",desc:"Pilate orders Roman soldiers posted at the tomb. The stone is sealed with the Roman imperial seal — breaking it is a capital offense. The precautions taken to prevent a false resurrection become the very witnesses that confirm the real one. (Matthew 27:65–66)"},
+    {time:"All Day — The City at Rest",desc:"Jerusalem rests. The disciples hide behind locked doors, paralyzed by grief and fear. The body lies cold in the sealed tomb, guarded by Rome, sealed by religion, yet held in the hands of the One who said 'I am the resurrection and the life.' (John 11:25, John 20:19)"}
+   ],
+   verses:["Leviticus 23:6–8","Exodus 12:15–20","Matthew 27:62–66","John 19:31"],
+   note:"The Thursday high Sabbath explains why the women could not anoint the body on Thursday or Friday morning — they were observing a commanded holy day. This reconciles the two separate sabbaths referenced across the Gospel accounts."
+  },
+  {id:4,date:"Night 2",label:"Second Night",weekday:"Thu → Fri",type:"night",theme:"night",icon:"🌑",
+   nightDesc:"The second night descends on a sealed and guarded tomb. Roman soldiers keep watch through the cold dark hours. The high Sabbath has ended, and by morning the women will be free to purchase spices. The world sleeps, unaware that something unprecedented is three nights in the making.",
+   verses:[],note:null},
+  {id:5,date:"Nisan 16",label:"Day of Preparation & Spices",weekday:"Friday",type:"day",theme:"earth",icon:"🕯️",
+   context:"Nisan 16 is crucial and often overlooked. The high Sabbath is past — normal commerce resumes. Yet the weekly Sabbath begins at Friday's sunset. This narrow working window is when the women purchase and prepare burial spices. Both Mark and Luke record this activity, and both make sense only if this is a separate day from the crucifixion.",
+   events:[
+    {time:"High Sabbath Ends",desc:"The women from Galilee — Mary Magdalene, Mary the mother of James, and Salome — go out and buy aromatic spices and ointments to anoint the body. The Greek verb in Mark 16:1 is past tense (egorasen), indicating this purchase happens before they rest on the weekly Sabbath."},
+    {time:"Preparing the Spices",desc:"Luke 23:56 records that the women 'prepared spices and ointments.' This is careful, loving work — grinding, mixing, wrapping aromatic compounds into cloths and vessels. These were costly preparations to give his body the honor the rushed burial had not permitted. (Luke 23:56)"},
+    {time:"Feast of First Fruits",desc:"Nisan 16 was also the Feast of First Fruits (Reishit Katzir), when the first barley sheaf was waved before the Lord as an offering. Paul connects this directly to the resurrection: 'Christ has been raised from the dead, the firstfruits of those who have fallen asleep.' (1 Corinthians 15:20)"},
+    {time:"Before Sunset — Sabbath Begins",desc:"As the sun descends, the women cease their work. The weekly Sabbath is about to begin. Luke records they rested on the Sabbath 'according to the commandment.' This is the second Sabbath in four days. They must wait until Sunday dawn to go to the tomb. (Luke 23:56)"}
+   ],
+   verses:["Mark 16:1","Luke 23:56","Leviticus 23:10–11","1 Corinthians 15:20–23"],
+   note:"This day reconciles Mark 16:1 ('bought spices after the Sabbath') with Luke 23:56 ('prepared spices before the Sabbath'). These refer to two different sabbaths. A Friday crucifixion collapses them into one day and creates an irresolvable contradiction between the Gospel accounts."
+  },
+  {id:6,date:"Night 3",label:"Third Night",weekday:"Fri → Sat",type:"night",theme:"night",icon:"🌑",
+   nightDesc:"The third and final night settles over Jerusalem. The women rest in their homes with prepared spices, waiting. The guard stands at the tomb. The stone bears the Roman seal. Three nights have passed — the full measure of the Sign of Jonah is nearly complete. Something is about to happen that no guard, no seal, and no stone can prevent.",
+   verses:[],note:null},
+  {id:7,date:"Nisan 17",label:"Weekly Sabbath",weekday:"Saturday",type:"day",theme:"violet",icon:"🕯️",
+   context:"Nisan 17 is the weekly seventh-day Sabbath — rest instituted at creation and commanded at Sinai. The women observe it faithfully. The disciples remain behind locked doors. Jesus is the Lord of the Sabbath (Mark 2:28). It is fitting that he rises on the day that belongs to him.",
+   events:[
+    {time:"All Day — Sabbath Silence",desc:"The city rests. The disciples are behind locked doors, overwhelmed by fear. Thomas, the women, the eleven — all grieve in confusion. Their hopes for the redemption of Israel seem shattered. No one goes to the tomb. The sealed stone stands unmoved. (John 20:19, Luke 24:21)"},
+    {time:"The Completeness of Three Days",desc:"Three full days have passed in the tomb: Wednesday night into Thursday (Day 1), Thursday night into Friday (Day 2), Friday night into Saturday (Day 3). Three complete periods of daylight. Three complete periods of darkness. This is the literal fulfillment of Matthew 12:40. The phrase 'on the third day' is also satisfied — Wednesday counts as day one."},
+    {time:"Toward Sundown — The Hour of Rising",desc:"Jesus rises near the close of the Sabbath. Matthew 28:1 in Greek reads 'opse de sabbaton' — literally 'late in the Sabbath' — as the first day of the week was beginning to dawn. The resurrection happens in the quiet, watched only by the angels who will shortly roll away the stone. (Matthew 28:1–2)"},
+    {time:"The Angel Descends",desc:"An angel of the Lord descends from heaven — appearance like lightning, clothing white as snow. The earth shakes. The guards tremble and become like dead men. The great stone is rolled away and the angel sits upon it. The tomb stands open. The body of Jesus is gone — he has risen. (Matthew 28:2–4)"}
+   ],
+   verses:["Matthew 28:1–4","Mark 2:28","Matthew 12:40","John 20:19"],
+   note:"The Greek phrase 'opse de sabbaton, te epiphoskouse eis mian sabbaton' is often translated 'after the Sabbath, as it began to dawn toward the first day of the week.' But 'opse' can mean 'late in' as well as 'after.' Many scholars understand the resurrection occurred at the close of the Sabbath, completing 72 hours exactly."
+  },
+  {id:8,date:"Nisan 18",label:"Resurrection Morning",weekday:"Sunday",type:"resurrection",theme:"light",icon:"🌅",
+   context:"Sunday dawns on an already-empty tomb. The resurrection has happened. What the women encounter is not the moment of rising but the aftermath. The stone is rolled away not to release Jesus but to reveal what has already taken place. The grave clothes lie folded in place. Death has been defeated.",
+   events:[
+    {time:"Very Early — Still Dark",desc:"Mary Magdalene comes while it is still dark. She sees the stone already rolled away and runs to Simon Peter: 'They have taken the Lord out of the tomb and we do not know where they have laid him.' Her first instinct is grave robbery — resurrection is not yet in her frame of reference. (John 20:1–2)"},
+    {time:"Peter and John Run to the Tomb",desc:"Both disciples run to the garden. The younger outpaces Peter but stops at the entrance. Peter charges in first and sees the linen cloths lying there — the face cloth not scattered in haste but folded and set apart. The beloved disciple sees and believes. (John 20:3–9)"},
+    {time:"Mary Magdalene at the Tomb",desc:"Mary stands outside weeping. She sees two angels in white — one at the head, one at the feet. A man she supposes to be the gardener asks why she weeps. He calls her name — 'Mary' — and in that single word she recognizes him: 'Rabboni.' She becomes the first witness: 'I have seen the Lord.' (John 20:11–18)"},
+    {time:"The Other Women",desc:"Mary the mother of James, Salome, Joanna and others arrive at dawn with prepared spices. An earthquake occurs. The angel declares: 'Do not be afraid. You seek Jesus who was crucified. He is not here — he has risen, just as he said. Come, see the place where he lay.' They leave with fear and great joy. (Matthew 28:5–8, Luke 24:1–10)"},
+    {time:"The Guard Reports",desc:"Soldiers report everything to the chief priests. The priests bribe them to say 'His disciples came by night and stole him while we were asleep.' But a sleeping soldier cannot know who stole a body — the story defeats itself. The cover-up is its own evidence. (Matthew 28:11–15)"},
+    {time:"The Road to Emmaus",desc:"Two disciples walk seven miles to Emmaus in confusion. A stranger joins them and opens all the Scriptures — Moses, the Psalms, the Prophets — showing how the Messiah must suffer and enter glory. At the table he breaks bread, their eyes are opened, they recognize him — then he vanishes. 'Were not our hearts burning within us?' (Luke 24:13–35)"},
+    {time:"Evening — The Upper Room",desc:"The disciples are gathered behind locked doors when Jesus appears among them. He shows his hands and side. He breathes on them: 'Receive the Holy Spirit.' Thomas refuses to believe for eight days until Jesus appears again and invites him to touch the wounds. Thomas declares: 'My Lord and my God.' (John 20:19–29)"}
+   ],
+   verses:["Matthew 28","Mark 16","Luke 24","John 20"],
+   note:"The resurrection is the cornerstone of Christian faith — 'if Christ has not been raised, your faith is futile and you are still in your sins' (1 Corinthians 15:17). The empty tomb was never disputed by the authorities — only explained away. The transformation of terrified disciples into fearless proclaimers at the cost of their lives remains one of history's most examined facts."
+  }
+];
+const accents={crimson:"#dc2626",gold:"#d97706",earth:"#a8a29e",violet:"#7c3aed",light:"#f59e0b",night:"#475569"};
+const dotColors={crimson:"#dc2626",gold:"#d97706",earth:"#78716c",violet:"#7c3aed",light:"#fbbf24",night:"#1e293b"};
+function App(){
+  const [active,setActive]=useState(null);
+  return (
+    <div style={{fontFamily:"Georgia,'Times New Roman',serif",background:"#0a0a0f",minHeight:"100vh",color:"white",padding:"2rem 1rem"}}>
+      <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
+        <p style={{letterSpacing:"0.3em",color:"#a8956a",fontSize:"0.7rem",textTransform:"uppercase",marginBottom:"0.5rem"}}>Matthew 12:40 · John 19:31</p>
+        <h1 style={{fontSize:"clamp(1.6rem,5vw,2.8rem)",fontWeight:"normal",color:"#f0e8d0",lineHeight:1.2,marginBottom:"0.4rem"}}>From the Cross to the Empty Tomb</h1>
+        <p style={{color:"#7a6a50",fontSize:"0.85rem",fontStyle:"italic"}}>The Three Days &amp; Three Nights — A Biblical Chronology</p>
+        <div style={{width:"60px",height:"1px",background:"linear-gradient(to right,transparent,#a8956a,transparent)",margin:"1rem auto 0"}}/>
+      </div>
+      <div style={{display:"flex",justifyContent:"center",gap:"4px",flexWrap:"wrap",marginBottom:"2rem"}}>
+        {["14","15","16","17","18"].map(n=>(
+          <div key={n} style={{border:"1px solid #3a3020",borderRadius:"4px",padding:"4px 10px",fontSize:"0.7rem",color:"#a8956a",letterSpacing:"0.1em"}}>Nisan {n}</div>
+        ))}
+      </div>
+      <div style={{maxWidth:"680px",margin:"0 auto",position:"relative"}}>
+        <div style={{position:"absolute",left:"28px",top:"12px",bottom:"12px",width:"1px",background:"linear-gradient(to bottom,#dc2626 0%,#7c3aed 70%,#f59e0b 100%)",opacity:0.4}}/>
+        {days.map(day=>{
+          const isActive=active===day.id,isNight=day.type==="night",accent=accents[day.theme];
+          return (
+            <div key={day.id} style={{position:"relative",marginBottom:"12px",paddingLeft:"56px"}}>
+              <div style={{position:"absolute",left:"20px",top:"16px",width:isNight?"14px":"18px",height:isNight?"14px":"18px",marginLeft:isNight?"2px":"0",borderRadius:"50%",background:dotColors[day.theme],border:"2px solid "+accent,boxShadow:isNight?"none":"0 0 8px "+accent+"55",zIndex:10}}/>
+              <button onClick={()=>setActive(isActive?null:day.id)} style={{width:"100%",textAlign:"left",background:isNight?"rgba(15,20,35,0.6)":day.type==="resurrection"?"rgba(255,251,235,0.08)":"rgba(20,15,10,0.7)",border:"1px solid "+(isNight?"#1e2a3a":isActive?accent:"#2a2015"),borderRadius:"8px",padding:isNight?"10px 14px":"14px 16px",cursor:"pointer",transition:"border-color 0.2s",boxShadow:isActive&&!isNight?"0 0 16px "+accent+"22":"none"}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:"12px"}}>
+                    <span style={{fontSize:isNight?"1rem":"1.3rem",opacity:isNight?0.5:1}}>{day.icon}</span>
+                    <div>
+                      <div style={{display:"flex",alignItems:"center",gap:"8px",flexWrap:"wrap"}}>
+                        <span style={{fontSize:"0.65rem",letterSpacing:"0.15em",color:isNight?"#475569":accent,textTransform:"uppercase"}}>{day.date}</span>
+                        <span style={{fontSize:"0.6rem",color:"#4a4030",background:"#1a1508",padding:"1px 6px",borderRadius:"3px"}}>{day.weekday}</span>
+                      </div>
+                      <div style={{fontSize:isNight?"0.82rem":"0.95rem",color:isNight?"#64748b":"#e8dcc0",fontStyle:isNight?"italic":"normal",marginTop:"2px"}}>{day.label}</div>
+                    </div>
+                  </div>
+                  <span style={{color:"#4a4030",fontSize:"0.8rem",display:"inline-block",transform:isActive?"rotate(180deg)":"none"}}>▾</span>
+                </div>
+                {isActive&&!isNight&&(
+                  <div style={{marginTop:"12px",borderTop:"1px solid #2a2015",paddingTop:"12px"}}>
+                    {day.context&&<p style={{fontSize:"0.8rem",color:"#a89870",lineHeight:1.6,marginBottom:"14px",fontStyle:"italic",borderLeft:"3px solid "+accent+"55",paddingLeft:"10px"}}>{day.context}</p>}
+                    {day.events&&day.events.map((ev,j)=>(
+                      <div key={j} style={{marginBottom:"12px",paddingBottom:"12px",borderBottom:j<day.events.length-1?"1px solid #1e180a":"none"}}>
+                        <div style={{fontSize:"0.62rem",color:accent,letterSpacing:"0.12em",textTransform:"uppercase",marginBottom:"4px"}}>{ev.time}</div>
+                        <div style={{fontSize:"0.82rem",color:"#c8b890",lineHeight:1.6}}>{ev.desc}</div>
+                      </div>
+                    ))}
+                    {day.verses&&day.verses.length>0&&(
+                      <div style={{marginTop:"10px",display:"flex",flexWrap:"wrap",gap:"4px"}}>
+                        {day.verses.map(v=><span key={v} style={{fontSize:"0.62rem",padding:"2px 8px",borderRadius:"3px",background:"#1a1508",border:"1px solid "+accent+"44",color:accent}}>{v}</span>)}
+                      </div>
+                    )}
+                    {day.note&&<div style={{marginTop:"12px",fontSize:"0.74rem",color:"#7a6a50",borderLeft:"2px solid "+accent+"66",paddingLeft:"10px",lineHeight:1.6}}><span style={{color:accent,fontWeight:"bold",fontSize:"0.62rem",letterSpacing:"0.1em",textTransform:"uppercase"}}>Note — </span>{day.note}</div>}
+                  </div>
+                )}
+                {isActive&&isNight&&day.nightDesc&&(
+                  <div style={{marginTop:"10px",borderTop:"1px solid #1e2a3a",paddingTop:"10px"}}>
+                    <p style={{fontSize:"0.8rem",color:"#64748b",lineHeight:1.6,fontStyle:"italic"}}>{day.nightDesc}</p>
+                  </div>
+                )}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{maxWidth:"680px",margin:"2.5rem auto 0"}}>
+        <div style={{background:"rgba(20,15,8,0.8)",border:"1px solid #3a2e1a",borderRadius:"8px",padding:"16px 20px"}}>
+          <p style={{textAlign:"center",fontSize:"0.7rem",letterSpacing:"0.2em",color:"#a8956a",textTransform:"uppercase",marginBottom:"12px"}}>The Sign of Jonah Fulfilled</p>
+          <div style={{display:"flex",justifyContent:"center",gap:"8px",flexWrap:"wrap",marginBottom:"12px"}}>
+            {["Night 1","Day 1","Night 2","Day 2","Night 3","Day 3"].map(label=>(
+              <div key={label} style={{padding:"4px 10px",borderRadius:"4px",fontSize:"0.65rem",background:label.startsWith("Night")?"#0f172a":"#1c1408",border:"1px solid "+(label.startsWith("Night")?"#1e2a3a":"#3a2e1a"),color:label.startsWith("Night")?"#64748b":"#c8a84a"}}>{label}</div>
+            ))}
+          </div>
+          <p style={{textAlign:"center",fontSize:"0.75rem",color:"#7a6a50",fontStyle:"italic"}}>
+            “…so will the Son of Man be three days and three nights in the heart of the earth.”<br/>
+            <span style={{color:"#5a4a30"}}>Matthew 12:40</span>
+          </p>
+        </div>
+      </div>
+      <p style={{textAlign:"center",color:"#3a3020",fontSize:"0.6rem",marginTop:"2rem",letterSpacing:"0.1em"}}>TAP EACH CARD TO EXPAND · WEDNESDAY CRUCIFIXION VIEW</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
